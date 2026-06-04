@@ -1,0 +1,60 @@
+<div style="max-width: 900px; margin: 40px auto; font-family: sans-serif;">
+  <h1>Kursy walut NBP</h1>
+
+  <button (click)="fetchFromNbp()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+    Pobierz kursy z NBP
+  </button>
+
+  <button (click)="loadRates()" style="padding: 10px 20px; font-size: 16px; cursor: pointer; margin-left: 10px;">
+    Pokaz zapisane kursy
+  </button>
+
+  <p style="margin-top: 15px; color: #555;">{{ message }}</p>
+
+  <table *ngIf="rates.length > 0" border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; margin-top: 20px;">
+    <thead>
+      <tr style="background: #f0f0f0;">
+        <th>Kod</th>
+        <th>Nazwa waluty</th>
+        <th>Data</th>
+        <th>Kurs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rate of rates">
+        <td>{{ rate.currency_code }}</td>
+        <td>{{ rate.currency_name }}</td>
+        <td>{{ rate.effective_date }}</td>
+        <td>{{ rate.mid_rate }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <hr style="margin: 30px 0;">
+
+  <h2>Podzial na lata / kwartaly / miesiace / dni</h2>
+
+  <label>Wybierz walute: </label>
+  <input [(ngModel)]="selectedCurrency" placeholder="np. USD" style="padding: 6px; font-size: 14px;">
+  <button (click)="loadGrouped()" style="padding: 6px 14px; font-size: 14px; cursor: pointer; margin-left: 10px;">
+    Pokaz pogrupowane
+  </button>
+
+  <div *ngFor="let year of objectKeys(grouped)" style="margin-top: 20px; border-left: 3px solid #888; padding-left: 15px;">
+    <h3>Rok {{ year }}</h3>
+    <div *ngFor="let quarter of objectKeys(grouped[year])" style="margin-left: 15px;">
+      <h4>Kwartal {{ quarter }}</h4>
+      <div *ngFor="let month of objectKeys(grouped[year][quarter])" style="margin-left: 15px;">
+        <strong>Miesiac {{ month }}</strong>
+        <table border="1" cellpadding="5" style="border-collapse: collapse; margin: 8px 0; width: 60%;">
+          <tr style="background: #f0f0f0;"><th>Dzien</th><th>Data</th><th>Kurs</th></tr>
+          <tr *ngFor="let item of grouped[year][quarter][month]">
+            <td>{{ item.day }}</td>
+            <td>{{ item.date }}</td>
+            <td>{{ item.mid_rate }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
